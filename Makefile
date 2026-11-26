@@ -2,8 +2,11 @@
 
 all: report
 
+install:
+	Rscript -e "renv::restore(prompt = FALSE)"
+
 report:
-	cd . && Rscript -e "rmarkdown::render('reports/finalproj2.Rmd', knit_root_dir=getwd())"
+	Rscript -e "rmarkdown::render('reports/finalproj2.Rmd', knit_root_dir='.')"
 
 clean:
 	rm -f reports/finalproj2.html
