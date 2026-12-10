@@ -1,31 +1,101 @@
-## Repository structure:
+# Final Project: Diabetes and BMI Analysis
 
-# R/:
+## Project Overview
 
-contains R/create_table.R which creates table 1 R/create_figure.R creates figure 1
+This project uses data from the 2015 Behavioral Risk Factor Surveillance System (BRFSS) to examine the relationship between diabetes status and body mass index (BMI) among U.S. adults.
 
-# data/raw/:
+The analysis compares BMI across three diabetes status groups: no diabetes, prediabetes, and diabetes. Descriptive statistics and visualizations are used to summarize differences between these groups.
 
-Contains BRFSS datasets used for analysis
+The project uses R and R Markdown to generate a reproducible HTML report.
 
-# reports/:
+## Data
 
-contains R markdown report and generated HTML
+The analysis uses the 2015 BRFSS diabetes health indicators dataset:
 
-# Makefile:
+`diabetes_012_health_indicators_BRFSS2015.csv`
 
-Automates generation of HTML report
+The dataset contains information on diabetes status, BMI, high blood pressure, physical activity, sex, and other health indicators.
 
-# To generate the report:
+The dataset is located in `data/raw/`.
 
-Open a terminal in main project directory and run: make
+## Repository Structure
 
-# Data:
+```         
+├── data/
+│   └── raw/
+├── output/
+├── R/
+│   ├── create_table.R
+│   └── create_figure.R
+├── reports/
+│   └── finalproj2.Rmd
+├── report/
+├── renv/
+├── .Rprofile
+├── renv.lock
+├── Dockerfile
+├── Makefile
+└── README.md
+```
 
-This project uses the 2015 BRFSS diabetes health indicators datasets
+## Requirements
 
-## Package Management
+To run this project, you will need:
 
-This project uses the `renv` package to manage R package dependencies and ensure reproducibility.
+- Docker
 
-After cloning the repository, open the project in RStudio and run the following command in the terminal: `make install`
+- Git
+
+- Make
+
+R and the required R packages are included in the Docker image.
+
+## Running the Analysis
+
+The project uses a Makefile to automate report generation.
+
+To generate the HTML report, navigate to the project directory and run:
+
+```         
+make report
+```
+
+This command runs the Docker image and mounts the local `report/` directory into the container. The compiled HTML report will be saved as:
+
+`report/finalproj2.html`
+
+## Docker
+
+### DockerHub Image
+
+The Docker image is publicly available on DockerHub:
+
+[Diabetes Report – DockerHub](https://hub.docker.com/r/sarunning/diabetes-report)
+
+### Building the Docker Image
+
+To build the Docker image locally, run the following command from the project directory:
+
+```         
+docker build -t sarunning/diabetes-report .
+```
+
+### Running the Docker Image
+
+To run the automated report using the published DockerHub image, execute:
+
+```         
+make report
+```
+
+The Makefile runs the Docker container and mounts the local `report/` directory to `/project/report` inside the container.
+
+The generated HTML report will be available locally after the container finishes running.
+
+## Reproducibility
+
+This project uses `renv` to manage R package dependencies. The `renv.lock` file records the package versions required for the analysis.
+
+The Docker image provides a consistent R environment and restores the project dependencies using `renv::restore()`.
+
+The report can be reproduced using the publicly available Docker image without requiring users to install R packages individually.

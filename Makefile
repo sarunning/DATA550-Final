@@ -1,4 +1,4 @@
-.PHONY: all report clean
+.PHONY: all install report clean
 
 all: report
 
@@ -6,7 +6,10 @@ install:
 	Rscript -e "renv::restore(prompt = FALSE)"
 
 report:
-	Rscript -e "rmarkdown::render('reports/finalproj2.Rmd', knit_root_dir='.')"
+	mkdir -p report
+	docker run --rm \
+		-v "$(PWD)/report:/project/report" \
+		sarunning/diabetes-report:latest
 
 clean:
-	rm -f reports/finalproj2.html
+	rm -f report/finalproj2.html
