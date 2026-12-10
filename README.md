@@ -99,3 +99,9 @@ This project uses `renv` to manage R package dependencies. The `renv.lock` file 
 The Docker image provides a consistent R environment and restores the project dependencies using `renv::restore()`.
 
 The report can be reproduced using the publicly available Docker image without requiring users to install R packages individually.
+
+### Windows Compatibility
+
+When running the `make report` command on Windows using Git Bash, Docker may require an additional forward slash at the beginning of the host directory path in the volume mount.
+
+If the default volume mount does not work, adjust the Docker run command to use the appropriate Windows Git Bash path format.
