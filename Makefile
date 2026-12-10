@@ -8,7 +8,7 @@ install:
 report:
 	mkdir -p report
 	docker run --rm \
-		-v "$(PWD)/report:/project/report" \
+		-v "$$(pwd)/report:/project/report" \
 		sarunning/diabetes-report:latest
 
 clean:

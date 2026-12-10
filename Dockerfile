@@ -7,13 +7,15 @@ WORKDIR /project
 
 
 COPY renv.lock .Rprofile ./
-COPY renv/ renv/
+COPY renv/activate.R renv/activate.R
 
 
 RUN Rscript -e "renv::restore(prompt = FALSE)"
 
 
-COPY . .
+COPY data/ data/
+COPY R/ R/
+COPY reports/ reports/
 
 
 RUN mkdir -p /project/report
